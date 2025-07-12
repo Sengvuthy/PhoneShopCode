@@ -1,15 +1,17 @@
 package Superior.phoneshop.serviceImpl;
 
-import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import Superior.phoneshop.entity.Brand;
 import Superior.phoneshop.exception.ResourceNotFoundException;
 import Superior.phoneshop.repository.BrandRepository;
 import Superior.phoneshop.service.BrandService;
+import Superior.phoneshop.service.util.PageUtil;
 import Superior.phoneshop.spec.BrandFilter;
 import Superior.phoneshop.spec.BrandSpec;
 
@@ -37,7 +39,7 @@ public class BrandServiceImpl implements BrandService {
 	}
 
 	@Override
-	public List<Brand> getBrands(Map<String, String> params) {
+	public Page<Brand> getBrands(Map<String, String> params) {
 		BrandFilter brandFilter = new BrandFilter();
 		if(params.containsKey("name")) {
 			String name = params.get("name");
@@ -47,8 +49,19 @@ public class BrandServiceImpl implements BrandService {
 			String id = params.get("id");
 			brandFilter.setId(Integer.parseInt(id));
 		}
+		int pageLimit = 1;
+		if(params.containsKey(PageUtil.DEFAULT_PAGE_LIMIT)) {
+			pageLimit = Integer.parseInt(params.get(PageUtil.PAGE_LIMIT));
+		}
+		int pageNumber = 1;
+		if(params.containsKey(PageUtil.DEFAULT_PAGE_NUMBER)) {
+			pageNumber = Integer.parseInt(params.get(PageUtil.PAGE_NUMBER));
+		}
 		BrandSpec brandSpec = new BrandSpec(brandFilter);
-		return brandRepository.findAll(brandSpec);
+		
+		Pageable pageable = PageUtil.getPageable(pageNumber, pageLimit);
+		Page<Brand> page = brandRepository.findAll(brandSpec, pageable);
+		return page;
 	}
 
 

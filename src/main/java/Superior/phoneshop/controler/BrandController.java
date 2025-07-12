@@ -1,10 +1,9 @@
 package Superior.phoneshop.controler;
 
-import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -16,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import Superior.phoneshop.dto.BrandDTO;
+import Superior.phoneshop.dto.PageDTO;
 import Superior.phoneshop.entity.Brand;
 import Superior.phoneshop.mapper.BrandMapper;
 import Superior.phoneshop.service.BrandService;
@@ -50,10 +50,13 @@ public class BrandController {
 	
 	@GetMapping
 	public ResponseEntity<?> getBrands(@RequestParam Map<String, String> params){
-		
+		Page<Brand> page = brandService.getBrands(params);
+		PageDTO pageDTO = new PageDTO(page);
+		/*
 		List<BrandDTO> list = brandService.getBrands(params).stream()
 				.map(brand -> BrandMapper.INSTANCE.toBrandDTO(brand))
 				.collect(Collectors.toList());
-		return ResponseEntity.ok(list);
+		*/
+		return ResponseEntity.ok(pageDTO);
 	}
 }
