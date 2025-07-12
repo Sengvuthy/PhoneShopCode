@@ -1,6 +1,7 @@
 package Superior.phoneshop.controler;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -47,9 +48,10 @@ public class BrandController {
 		return ResponseEntity.ok(BrandMapper.INSTANCE.toBrandDTO(updateBrand));
 	}
 	
-	@GetMapping("filter")
-	public ResponseEntity<?> getBrands(@RequestParam("name") String name){
-		List<BrandDTO> list = brandService.getBrands(name).stream()
+	@GetMapping
+	public ResponseEntity<?> getBrands(@RequestParam Map<String, String> params){
+		
+		List<BrandDTO> list = brandService.getBrands(params).stream()
 				.map(brand -> BrandMapper.INSTANCE.toBrandDTO(brand))
 				.collect(Collectors.toList());
 		return ResponseEntity.ok(list);
