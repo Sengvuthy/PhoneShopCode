@@ -14,12 +14,14 @@ import Superior.phoneshop.service.BrandService;
 import Superior.phoneshop.service.util.PageUtil;
 import Superior.phoneshop.spec.BrandFilter;
 import Superior.phoneshop.spec.BrandSpec;
+import lombok.RequiredArgsConstructor;
 
 @Service
+@RequiredArgsConstructor
 public class BrandServiceImpl implements BrandService {
 
 	@Autowired
-	private BrandRepository brandRepository;
+	private final BrandRepository brandRepository;
 
 	@Override
 	public Brand create(Brand brand) {
@@ -63,8 +65,4 @@ public class BrandServiceImpl implements BrandService {
 		Page<Brand> page = brandRepository.findAll(brandSpec, pageable);
 		return page;
 	}
-
-
-
-	
 }
