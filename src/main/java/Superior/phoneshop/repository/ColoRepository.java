@@ -1,0 +1,11 @@
+package Superior.phoneshop.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import Superior.phoneshop.entity.Color;
+
+@Repository
+public interface ColoRepository extends JpaRepository<Color, Long>{
+
+}
