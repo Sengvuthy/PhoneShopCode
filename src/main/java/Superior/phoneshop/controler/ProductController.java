@@ -1,15 +1,18 @@
 package Superior.phoneshop.controler;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 import Superior.phoneshop.dto.ProductDTO;
+import Superior.phoneshop.dto.ProductImportDTO;
 import Superior.phoneshop.entity.Product;
 import Superior.phoneshop.mapper.ProductMapper;
 import Superior.phoneshop.service.ProductService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
@@ -25,5 +28,11 @@ public class ProductController {
 		Product product = productMapper.toProduct(productDTO);
 		product= productService.create(product);
 		return ResponseEntity.ok(product);
+	}
+	
+	@PostMapping("importProduct")
+	public ResponseEntity<?> importProduct(@RequestBody @Valid ProductImportDTO importDTO){
+		productService.importProduct(importDTO);
+		return ResponseEntity.ok().build();
 	}
 }
