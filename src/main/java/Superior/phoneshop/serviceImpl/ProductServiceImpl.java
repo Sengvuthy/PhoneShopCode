@@ -1,5 +1,7 @@
 package Superior.phoneshop.serviceImpl;
 
+import java.math.BigDecimal;
+
 import org.springframework.stereotype.Service;
 
 import Superior.phoneshop.dto.ProductImportDTO;
@@ -44,23 +46,16 @@ public class ProductServiceImpl implements ProductService{
 		product.setAvailableUnit(availableUnit + importDTO.getImportUnit());
 		productRepository.save(product);
 	}
-	
-//	if(importDTO.getImportUnit() == null) {
-//	throw new API_Exception(HttpStatus.BAD_REQUEST, "Import unit can't be null");
-//}
-////update available product unit
-//Product product = getById(importDTO.getProductId());
-//
-//Integer currentAvailableUnit = product.getAvailableUnit();
-//if (currentAvailableUnit == null) {
-//	currentAvailableUnit = 0;
-//}
-//
-//Integer availableUnit = currentAvailableUnit + importDTO.getImportUnit();
-//product.setAvailableUnit(availableUnit);
-//productRepository.save(product);
-//
-////save product import history
-//ProductImportHistory importHistory = productMapper.toProductImportHistory(importDTO, product);
-//importHistoryRepository.save(importHistory);
+
+	@Override
+	public void setSalePrice(Long productId, BigDecimal price) {
+		Product product = getById(productId);
+		product.setSalePrice(price);
+		productRepository.save(product);
+	}
+
+	@Override
+	public void validateStock(Long productId, Integer numberOfUnit) {
+		
+	}
 }
