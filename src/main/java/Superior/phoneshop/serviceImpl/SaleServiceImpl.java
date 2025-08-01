@@ -14,6 +14,7 @@ import Superior.phoneshop.entity.Product;
 import Superior.phoneshop.entity.Sale;
 import Superior.phoneshop.entity.SaleDetail;
 import Superior.phoneshop.exception.API_Exception;
+import Superior.phoneshop.exception.ResourceNotFoundException;
 import Superior.phoneshop.repository.ProductRepository;
 import Superior.phoneshop.repository.SaleDetailRepository;
 import Superior.phoneshop.repository.SaleRepository;
@@ -52,7 +53,7 @@ public class SaleServiceImpl implements SaleService{
 				}
 			});
 		
-		// Saale
+		// Sale
 		Sale sale = new Sale();
 		sale.setSoldDate(saleDTO.getSaleDate());
 		saleRepository.save(sale);
@@ -94,6 +95,36 @@ public class SaleServiceImpl implements SaleService{
 		saleDTO.getProducts().forEach(ps -> {
 			SaleDetail saleDetail = new SaleDetail();
 			saleDetail.setAmount(null);	
+		});
+	}
+
+	@Override
+	public Sale getById(Long saleId) {
+		return saleRepository.findById(saleId)
+				.orElseThrow(() -> new ResourceNotFoundException("Sale", saleId));
+	}
+
+	@Override
+	public void cancelSale(Long saleId) {
+		//Update sale status
+		Sale sale = getById(saleId);
+		sale.setActive(false);
+		saleRepository.save(sale);
+		
+		//Update stock
+		List<SaleDetail> saleDetails = saleDetailRepository.findBySaleId(saleId);
+		List<Long> productIds = saleDetails.stream()
+				.map(sd -> sd.getProduct().getId())
+				.toList();
+		
+		List<Product> products = productRepository.findAllById(productIds);
+		Map<Long, Product> productMap = products.stream()
+				.collect(Collectors.toMap(Product::getId, Function.identity()));
+		
+		saleDetails.forEach(sd -> {
+			Product product = productMap.get(sd.getProduct().getId());
+			product.setAvailableUnit(product.getAvailableUnit() + sd.getUnit());
+			productRepository.save(product);
 		});
 	}
 }

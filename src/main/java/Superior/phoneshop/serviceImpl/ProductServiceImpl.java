@@ -146,4 +146,10 @@ public class ProductServiceImpl implements ProductService{
 		return productRepository.findByModelIdAndColorId(modelId, colorId)
 				.orElseThrow(() -> new API_Exception(HttpStatus.BAD_REQUEST, text.formatted(modelId, colorId)));
 	}
+
+	@Override
+	public void deleteProduct(Long productId) {
+		Product product = getById(productId);
+		productRepository.delete(product);
+	}
 }

@@ -16,6 +16,7 @@ public interface ProductService {
 	void setSalePrice(Long productId, BigDecimal price);
 	void validateStock(Long productId, Integer numberOfUnit);
 	Map<Integer, String> uploadProduct(MultipartFile file);
-	
 	Product getByModelIdAndColorId(Long modelId, Long colorId);
+	
+	void deleteProduct(Long productId);
 }

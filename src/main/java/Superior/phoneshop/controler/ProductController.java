@@ -3,6 +3,7 @@ package Superior.phoneshop.controler;
 import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -16,6 +17,7 @@ import Superior.phoneshop.dto.PriceDTO;
 import Superior.phoneshop.dto.ProductDTO;
 import Superior.phoneshop.dto.ProductImportDTO;
 import Superior.phoneshop.entity.Product;
+import Superior.phoneshop.exception.ResourceNotFoundException;
 import Superior.phoneshop.mapper.ProductMapper;
 import Superior.phoneshop.service.ProductService;
 import jakarta.validation.Valid;
@@ -53,4 +55,16 @@ public class ProductController {
 		Map<Integer, String> errorMap = productService.uploadProduct(file);
 		return ResponseEntity.ok(errorMap);
 	}
+	
+	@DeleteMapping("{productId}")
+	public ResponseEntity<?> deleteProduct(@PathVariable Long productId) {
+	    try {
+	        productService.deleteProduct(productId);
+	        return ResponseEntity.noContent().build(); // Returns 204 No Content
+	    } catch (ResourceNotFoundException e) {
+	        return ResponseEntity.notFound().build(); // Returns 404 Not Found
+	    }
+	}
+
+
 }
