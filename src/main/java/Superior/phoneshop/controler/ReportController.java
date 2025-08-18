@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import Superior.phoneshop.dto.report.ExpenseReportDTO;
 import Superior.phoneshop.projection.ProductSold;
 import Superior.phoneshop.service.ReportService;
 import lombok.RequiredArgsConstructor;
@@ -35,5 +36,13 @@ public class ReportController {
 			LocalDate endDate){
 		List<ProductSold> productSolds = reportService.getProductSold(startDate, endDate);
 		return ResponseEntity.ok(productSolds);
+	}
+	
+	@GetMapping("expense/{startDate}/{endDate}")
+	public ResponseEntity<?> expenseReport(@DateTimeFormat(pattern = "yyyy-MM-dd") @PathVariable("startDate")
+			LocalDate startDate, @DateTimeFormat(pattern = "yyyy-MM-dd") @PathVariable("endDate")
+			LocalDate endDate){
+		List<ExpenseReportDTO> expenseReportDTOs = reportService.getExpenseReport(startDate, endDate);
+		return ResponseEntity.ok(expenseReportDTOs);
 	}
 }
