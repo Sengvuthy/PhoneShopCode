@@ -8,6 +8,7 @@ import static Superior.phoneshop.config.security.PermissionEnum.MODEL_WRITE;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
 import lombok.AccessLevel;
@@ -22,7 +23,7 @@ public enum RoleEnum {
 	SALE(Set.of(BRAND_READ, MODEL_READ));
 	private Set<PermissionEnum> permission;
 	
-	public Set<SimpleGrantedAuthority> getAuthorities(){
+	public Set<? extends GrantedAuthority> getAuthorities(){
 		Set<SimpleGrantedAuthority> grantedAuthorities = this.permission.stream()
 				.map(permission -> new SimpleGrantedAuthority(permission.getDescription()))
 				.collect(Collectors.toSet());
