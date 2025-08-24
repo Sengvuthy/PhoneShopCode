@@ -1,12 +1,13 @@
 package Superior.phoneshop.entity;
 
-import Superior.phoneshop.config.security.RoleEnum;
+import java.util.Set;
+
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 import lombok.Data;
 
@@ -23,8 +24,8 @@ public class User {
 	private String username;
 	private String password;
 	
-	@Enumerated(EnumType.STRING)
-	private RoleEnum role;
+	@ManyToMany(fetch = FetchType.EAGER)
+	private Set<Role> role;
 	private boolean accountNonExpired;
 	private boolean accountNonLocked;
 	private boolean credentialsNonEpired;
