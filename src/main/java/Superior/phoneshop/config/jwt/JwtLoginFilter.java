@@ -20,7 +20,8 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
-
+import lombok.extern.slf4j.Slf4j;
+@Slf4j
 @RequiredArgsConstructor
 public class JwtLoginFilter extends UsernamePasswordAuthenticationFilter {
 
@@ -43,7 +44,7 @@ public class JwtLoginFilter extends UsernamePasswordAuthenticationFilter {
     protected void successfulAuthentication(HttpServletRequest request, HttpServletResponse response,
                                             FilterChain chain, Authentication authResult) throws IOException {
     	String secretKey = "abcddfdsf1243abcddfdsf1243abcddfdsf1243";
-
+    	
         String token = Jwts.builder()
                 .setSubject(authResult.getName())
                 .setIssuedAt(new Date())
@@ -54,9 +55,10 @@ public class JwtLoginFilter extends UsernamePasswordAuthenticationFilter {
                 .setIssuer("phoneshop.com")
                 .signWith(Keys.hmacShaKeyFor(secretKey.getBytes()))
                 .compact();
-
+        
         response.setHeader("Authorization", "Bearer " + token);
         response.setContentType("application/json");
         response.getWriter().write("{\"token\": \"" + token + "\"}");
+        
     }
 }
